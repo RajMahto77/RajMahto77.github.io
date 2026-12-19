@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Raj Mahto – Data Analyst Portfolio</title>
+<meta name="claude:search" content="A one-page personal portfolio for an aspiring data analyst. It shows an intro styled as a SQL query result, three portfolio project cards, a skills list and contact links. Looks like light grid paper with a spreadsheet feel. Similar to a developer or analyst link-in-bio page.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f1f6fc; --grid:#dbe6f3; --ink:#14233a; --muted:#4a5d78;
+  --card:#ffffff; --line:#14233a; --accent:#1F5FBF; --hi:#FFD166; --hi-ink:#14233a;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1726; --grid:#1a2840; --ink:#e6eefb; --muted:#9fb2cf;
+    --card:#15233a; --line:#e6eefb; --accent:#6fa3ff; --hi:#FFD166; --hi-ink:#14233a;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1726; --grid:#1a2840; --ink:#e6eefb; --muted:#9fb2cf;
+  --card:#15233a; --line:#e6eefb; --accent:#6fa3ff; --hi:#FFD166; --hi-ink:#14233a;
+  color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{
+  margin:0; background-color:var(--bg); color:var(--ink);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px;
+  font-family:"Source Sans 3",system-ui,sans-serif; font-size:18px; line-height:1.55;
+}
+main{max-width:760px; margin:0 auto; padding:40px 20px 64px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif; line-height:1.05; margin:0}
+h1{font-size:clamp(44px,11vw,84px); font-weight:800; letter-spacing:-0.03em; margin:28px 0 12px}
+h1 span{background:var(--hi); color:var(--hi-ink); padding:0 .12em; box-decoration-break:clone; -webkit-box-decoration-break:clone}
+h2{font-size:30px; font-weight:700; margin:56px 0 18px}
+.lede{font-size:21px; max-width:34em; margin:0 0 8px}
+.query{
+  font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:14px;
+  background:var(--card); border:2px solid var(--line); border-radius:6px;
+  box-shadow:5px 5px 0 var(--line); overflow:hidden;
+}
+.query pre{margin:0; padding:14px 16px; overflow-x:auto; line-height:1.6}
+.kw{color:var(--accent); font-weight:500}
+.str{color:var(--muted)}
+.grid-wrap{overflow-x:auto; border-top:2px solid var(--line)}
+table{border-collapse:collapse; width:100%; min-width:480px; font-size:14px}
+th,td{text-align:left; padding:8px 16px; border-right:1px solid var(--grid); white-space:nowrap}
+th{background:var(--grid); font-weight:500}
+td{font-weight:500}
+.projects{display:grid; gap:18px}
+.card{position:relative; background:var(--card); border:2px solid var(--line); border-radius:6px; padding:20px 22px; box-shadow:4px 4px 0 var(--line); transition:transform .12s, box-shadow .12s}
+.card:hover{transform:translate(2px,2px); box-shadow:2px 2px 0 var(--line)}
+.card:focus-within{outline:3px solid var(--accent); outline-offset:3px}
+.card h3 a{color:inherit; text-decoration:none}
+.card h3 a::after{content:""; position:absolute; inset:0}
+.card h3{font-size:22px; margin-bottom:10px}
+.card dl{margin:0; display:grid; grid-template-columns:auto 1fr; gap:6px 16px}
+.card dt{font-weight:600; color:var(--accent)}
+.card dd{margin:0}
+.tag{display:inline-block; font-size:14px; font-weight:600; background:var(--hi); color:var(--hi-ink); padding:1px 10px; border-radius:99px; margin-bottom:10px}
+.skills{display:flex; flex-wrap:wrap; gap:10px; padding:0; margin:0; list-style:none}
+.skills li{background:var(--card); border:2px solid var(--line); border-radius:99px; padding:4px 16px; font-weight:600}
+.skills li{padding:0; border:0; background:none}
+.skills button{font:600 18px "Source Sans 3",system-ui,sans-serif; color:var(--ink); background:var(--card); border:2px solid var(--line); border-radius:99px; padding:4px 18px; cursor:pointer}
+.skills button[aria-pressed="true"]{background:var(--hi); color:var(--hi-ink)}
+.skills button:focus-visible{outline:3px solid var(--accent); outline-offset:3px}
+.skill-panel{margin-top:18px; background:var(--card); border:2px solid var(--line); border-radius:6px; padding:18px 22px; box-shadow:4px 4px 0 var(--line)}
+.skill-panel:empty{display:none}
+.skill-panel h3{font-size:22px; margin-bottom:8px}
+.skill-panel h4{margin:14px 0 4px; font-size:15px; color:var(--accent); font-weight:600}
+.skill-panel ul{margin:0; padding-left:20px}
+.skill-panel p{margin:0}
+dialog.resume{border:2px solid var(--line); border-radius:6px; padding:0; width:min(780px,94vw); max-height:88vh; background:#fff; color:#16202e; box-shadow:6px 6px 0 var(--line); overflow:auto}
+dialog.resume::backdrop{background:rgba(10,20,35,.65)}
+.rbar{position:sticky; top:0; display:flex; justify-content:space-between; align-items:center; gap:12px; padding:10px 16px; background:#1F5FBF; color:#fff; font-weight:600}
+.rbar button{font:600 15px "Source Sans 3",system-ui,sans-serif; background:#FFD166; color:#14233a; border:0; border-radius:99px; padding:5px 16px; cursor:pointer}
+.rbar button:focus-visible{outline:3px solid #fff; outline-offset:2px}
+.rbody{padding:24px 28px 32px; font-size:15px; line-height:1.5}
+.rbody h2{font-size:15px; margin:18px 0 8px; padding-bottom:2px; border-bottom:2px solid #1F5FBF; color:#1F5FBF; letter-spacing:.04em}
+.rbody h1{font-size:30px; margin:0 0 4px; text-align:center; color:#14233a; letter-spacing:-0.01em}
+.rbody .rc{text-align:center; color:#444; font-size:14px; margin:0 0 6px}
+.rbody a{color:#1F5FBF}
+.rbody p{margin:0 0 6px}
+.rbody ul{margin:2px 0 8px; padding-left:20px}
+.rbody li{margin-bottom:2px}
+.rbody .rj{margin:10px 0 2px}
+.links{display:flex; flex-wrap:wrap; gap:12px}
+.links a{
+  color:var(--ink); text-decoration:none; font-weight:600;
+  border:2px solid var(--line); border-radius:6px; padding:10px 20px; background:var(--card);
+  box-shadow:4px 4px 0 var(--line); transition:transform .12s, box-shadow .12s;
+}
+.links a:hover{transform:translate(2px,2px); box-shadow:2px 2px 0 var(--line)}
+.links a:focus-visible{outline:3px solid var(--accent); outline-offset:3px}
+.note{color:var(--muted); font-size:15px; margin-top:48px}
+@media (max-width:480px){ .card dl{grid-template-columns:1fr; gap:0} .card dd{margin-bottom:8px} }
+@media (prefers-reduced-motion:reduce){ .links a,.card{transition:none} }
+</style>
+</head>
+<body>
+<main>
+  <div class="query" role="img" aria-label="A SQL query that returns the owner's name, role and status">
+<pre><span class="kw">SELECT</span> name, role, tools
+<span class="kw">FROM</span>   me
+<span class="kw">WHERE</span>  status = <span class="str">'open to work'</span>;</pre>
+    <div class="grid-wrap">
+      <table>
+        <tr><th>name</th><th>role</th><th>tools</th></tr>
+        <tr><td>Raj Mahto</td><td>Data Analyst</td><td>SQL, Excel, Power BI, Python</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <h1>Hi, I’m <span>Raj Mahto</span></h1>
+  <p class="lede">I turn messy business data into clear answers. I’m looking for my first Data Analyst role, where I can help a team understand what is happening in the numbers and what to do next.</p>
+
+  <h2>Projects</h2>
+  <div class="projects">
+    <article class="card">
+      <span class="tag">Completed</span>
+      <h3><a href="https://github.com/RajMahto77/Credit_Card_Financial_Dashboard" rel="noopener">Credit Card Customer &amp; Transaction Analysis</a></h3>
+      <dl>
+        <dt>Problem</dt><dd>Which customer segments, card categories and spending channels drive revenue?</dd>
+        <dt>Tools</dt><dd>PostgreSQL, Power BI</dd>
+        
+        <dt>Findings</dt><dd>Blue cards bring in 83% of revenue only because 91% of customers hold them. Platinum customers earn about 3.4x more per customer than Blue.</dd>
+        <dt>Action</dt><dd>Upgrade eligible Blue customers to premium cards and plan promotions ahead of Q3, the strongest quarter.</dd>
+      </dl>
+    </article>
+    <article class="card">
+      <span class="tag">Completed</span>
+      <h3><a href="https://github.com/RajMahto77/E-commerce_analysis" rel="noopener">Customer Revenue &amp; RFM Segmentation</a></h3>
+      <dl>
+        <dt>Problem</dt><dd>Which customers generate the most revenue, and how many have stopped buying?</dd>
+        <dt>Tools</dt><dd>SQL Server, Python, Power BI</dd>
+        
+        <dt>Findings</dt><dd>Champions are 22% of customers but bring in 68% of revenue, and 50.9% of customers have churned.</dd>
+        <dt>Action</dt><dd>Run a loyalty program for Champions and a win-back campaign for churned customers.</dd>
+      </dl>
+    </article>
+    <article class="card">
+      <span class="tag">Planned</span>
+      <h3>Pharmaceutical Sales Dashboard</h3>
+      <dl>
+        <dt>Problem</dt><dd>How do regions and products perform, and how is revenue moving?</dd>
+        <dt>Tools</dt><dd>SQL, Power BI, Excel</dd>
+      </dl>
+    </article>
+    <article class="card">
+      <span class="tag">Planned</span>
+      <h3>Bank Loan Default Risk Analysis</h3>
+      <dl>
+        <dt>Problem</dt><dd>Which borrower groups are most likely to miss payments or default?</dd>
+        <dt>Tools</dt><dd>SQL, Excel, Power BI</dd>
+      </dl>
+    </article>
+  </div>
+
+  <h2>Skills</h2>
+  <ul class="skills">
+    <li><button type="button" data-s="SQL">SQL</button></li><li><button type="button" data-s="Excel">Excel</button></li><li><button type="button" data-s="Power BI">Power BI</button></li><li><button type="button" data-s="Python">Python</button></li><li><button type="button" data-s="Statistics">Statistics</button></li><li><button type="button" data-s="Data cleaning">Data cleaning</button></li><li><button type="button" data-s="Data storytelling">Data storytelling</button></li>
+  </ul>
+  <div class="skill-panel" id="skillPanel" aria-live="polite"></div>
+
+  <h2>Get in touch</h2>
+  <div class="links">
+    <a href="mailto:rajmahto108@gmail.com">Email me</a>
+    <a href="https://www.linkedin.com/in/mahtoraj/" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/RajMahto77" rel="noopener">GitHub</a>
+    <a href="#resume" id="resumeLink">Resume</a>
+  </div>
+
+  
+</main>
+<dialog class="resume" id="resumeDialog" aria-label="Resume of Raj Mahto">
+<div class="rbar"><span>Resume</span><button type="button" id="resumeClose">Close</button></div>
+<div class="rbody">
+<h1>Raj Mahto</h1>
+<p class="rc">Mumbai, India | +91 93231 78000 | <a href="mailto:rajmahto108@gmail.com">rajmahto108@gmail.com</a> | <a href="https://www.linkedin.com/in/mahtoraj/" rel="noopener">LinkedIn</a> | <a href="https://github.com/RajMahto77" rel="noopener">GitHub</a></p>
+<h2>PROFESSIONAL SUMMARY</h2>
+<p>Entry-level Data Analyst with a Bachelor of Computer Applications (2026) and hands-on skills in SQL, Python, Excel and Power BI. Completed two end-to-end projects on credit card and retail customer data, from data cleaning to interactive dashboards and business insights. Strong at turning business questions into clear findings, with experience in documentation and team coordination.</p>
+<h2>TECHNICAL SKILLS</h2>
+<ul>
+<li><b>Languages &amp; Querying:</b> SQL (joins, aggregations, CASE WHEN, subqueries, window functions), Python (Pandas)</li>
+<li><b>BI &amp; Visualization:</b> Power BI (DAX, Power Query), Excel (Pivot Tables, XLOOKUP, SUMIFS)</li>
+<li><b>Databases &amp; Tools:</b> MySQL, PostgreSQL, SQL Server, Google Sheets, Jupyter Notebook, Git</li>
+<li><b>Analytics Skills:</b> Data cleaning, EDA, KPI analysis, RFM customer segmentation, data storytelling, basic statistics</li>
+</ul>
+<h2>PROJECTS</h2>
+<p class="rj"><b>Credit Card Customer &amp; Transaction Analysis</b> | PostgreSQL, Power BI | <a href="https://github.com/RajMahto77/Credit_Card_Financial_Dashboard" rel="noopener">Link</a></p>
+<ul>
+
+<li>Cleaned credit card and customer data in PostgreSQL by removing duplicates and null values, leaving 10,108 customer records.</li>
+<li>Built two Power BI dashboards analysing revenue by customer segment, card category, spending type and quarter.</li>
+<li>Found that Blue cards bring in 83% of revenue only because 91% of customers hold them; Platinum customers earn about 3.4x more per customer than Blue.</li>
+<li>Recommended upgrading eligible Blue customers to premium cards and planning promotions ahead of Q3, the strongest quarter.</li>
+</ul>
+<p class="rj"><b>Customer Revenue &amp; RFM Segmentation</b> | SQL Server, Python, Power BI | <a href="https://github.com/RajMahto77/E-commerce_analysis" rel="noopener">Link</a></p>
+<ul>
+<li>Cleaned retail transaction data in SQL Server, removing duplicates and nulls to leave 1,033,036 rows, and segmented 5,881 customers using RFM analysis in Python.</li>
+<li>Built a three-page Power BI dashboard tracking revenue, churn and retention by segment.</li>
+<li>Found that Champions are 22% of customers but bring in 68% of revenue, and 50.9% of customers have churned.</li>
+<li>Recommended a loyalty program to protect Champions and a win-back campaign for churned customers.</li>
+</ul>
+<h2>PROFESSIONAL EXPERIENCE</h2>
+<p class="rj"><b>Admin Assistant</b> | Advy Bioscience Pvt. Ltd. | Aug 2026 – Present</p>
+<ul>
+<li>Maintain company documents and records, keeping files accurate, organised and up to date.</li>
+<li>Coordinate and communicate with team members on day-to-day operations.</li>
+<li>Supported data entry, inventory tracking and administrative reporting.</li>
+</ul>
+<p class="rj"><b>Cyber Security Intern</b> | Prodigy InfoTech | 15 Jul 2025 – 15 Aug 2025</p>
+<ul>
+<li>Completed a 1-month Cyber Security internship and received outstanding remarks.</li>
+<li>Completed all assigned Python tasks within the 1-month internship period, meeting every deadline.</li>
+</ul>
+<h2>EDUCATION</h2>
+<p><b>Bachelor of Computer Applications (BCA)</b> | Mulund College of Commerce | 2026 | CGPA: 6.39</p>
+<p><b>Higher Secondary Certificate (HSC), Commerce</b> | Joshi Bedekar College | 2023 | 88.40%</p>
+<h2>CERTIFICATIONS</h2>
+<ul>
+<li>AI Prompt Engineering Masterclass | Reliance Digital, certified by AI School | Sep 2025</li>
+</ul>
+</div>
+</dialog>
+<script>
+var S={
+"SQL":{use:["Cleaning and formatting data: NULLs, duplicates, dates","SELECT, WHERE, ORDER BY, GROUP BY, HAVING","INNER and LEFT JOINs across several tables","Aggregations: SUM, COUNT, AVG, MIN, MAX","CASE WHEN for segments and categories","Window functions: ROW_NUMBER, RANK, DENSE_RANK with PARTITION BY","Running totals with SUM() OVER","Subqueries in WHERE and FROM (filtering and derived tables)","EXISTS and NOT EXISTS subqueries"],learn:["CTEs"],proj:"PostgreSQL (credit card project), SQL Server (RFM project)"},
+"Excel":{use:["Pivot tables and pivot charts","SUMIFS, COUNTIFS, IF, XLOOKUP","Data cleaning and formatting","Basic charts and reports","Power Query for cleaning and shaping data","Excel dashboards"],learn:["INDEX/MATCH and advanced formulas"],proj:"Planned: Pharmaceutical sales dashboard"},
+"Power BI":{use:["Importing and cleaning data with Power Query","Data modeling and relationships","DAX measures for revenue and KPIs","Interactive dashboards with slicers and filters"],learn:["Advanced DAX, time intelligence"],proj:"Credit card dashboards, RFM customer dashboard"},
+"Python":{use:["Pandas: cleaning, groupby, merge","RFM customer segmentation","Exploratory data analysis"],learn:["Matplotlib","Advanced analysis and automation"],proj:"RFM segmentation of 5,881 customers"},
+"Statistics":{use:["Mean, median, standard deviation, percentiles","Spotting outliers and reading distributions","Correlation"],learn:["Hypothesis testing, A/B testing, regression"],proj:"Used while exploring data in each project"},
+"Data cleaning":{use:["Handling NULL and missing values","Removing duplicates","Fixing dates and inconsistent categories","Checking totals so numbers can be trusted"],learn:[],proj:"Done in SQL, Excel and Python in both projects"},
+"Data storytelling":{use:["Turning numbers into a clear story: problem, finding, recommendation","Writing short key findings that a manager can read in seconds","Designing dashboards that lead the viewer to the main insight","Explaining results to non-technical people"],learn:[],proj:"Key findings in both projects and their Power BI dashboards"}
+};
+var panel=document.getElementById("skillPanel"),btns=document.querySelectorAll(".skills button");
+var cur=null;
+function show(n){
+  if(cur===n){cur=null;panel.innerHTML="";btns.forEach(function(b){b.setAttribute("aria-pressed","false")});return}
+  cur=n;
+  var d=S[n],h="<h3>"+n+"</h3><h4>What I can do</h4><ul>"+d.use.map(function(x){return "<li>"+x+"</li>"}).join("")+"</ul>";
+  if(d.learn.length){h+="<h4>Currently learning</h4><p>"+d.learn.join(", ")+"</p>"}
+  h+="<h4>Used in</h4><p>"+d.proj+"</p>";
+  panel.innerHTML=h;
+  btns.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.s===n)});
+}
+btns.forEach(function(b){b.addEventListener("click",function(){show(b.dataset.s)})});
+var rd=document.getElementById("resumeDialog");
+function openResume(){if(!rd.open){rd.showModal()}}
+document.getElementById("resumeLink").addEventListener("click",function(e){e.preventDefault();openResume()});
+document.getElementById("resumeClose").addEventListener("click",function(){rd.close()});
+rd.addEventListener("click",function(e){if(e.target===rd){rd.close()}});
+if(location.hash==="#resume"){openResume()}
+</script>
+</body>
+</html>
